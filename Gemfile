@@ -3,13 +3,15 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby file: '.ruby-version'
 
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 7.0.8'
 # Rails < 7.1 breaks with concurrent-ruby >= 1.3.5 (Logger no longer required); remove at Rails 7.1
 gem 'concurrent-ruby', '< 1.3.5'
 # Use Puma as the app server
 gem 'puma', '~> 6.4'
 # Use sqlite3 as the database for Active Record (all environments; this app is local-only)
 gem 'sqlite3', '~> 1.4'
+# Asset pipeline (replaced by Propshaft at Rails 8)
+gem 'sprockets-rails'
 # JavaScript via import maps (no node), Hotwire Turbo for navigation and forms
 gem 'importmap-rails'
 gem 'turbo-rails'
