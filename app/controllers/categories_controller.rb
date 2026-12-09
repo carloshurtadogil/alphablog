@@ -21,7 +21,7 @@ class CategoriesController < ApplicationController
       flash[:success] = 'Category was created successfully'
       redirect_to categories_path
     else 
-      render 'new', status: :unprocessable_entity
+      render 'new', status: :unprocessable_content
     end
   end
 

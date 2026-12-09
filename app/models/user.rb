@@ -2,8 +2,8 @@ class User < ApplicationRecord
   #dependent destroys all articles associated with the current user
   has_many :articles, dependent: :destroy
 
-  # sets the email input to lowercase before moving further with its function
-  before_save { self.email = email.downcase }
+  # Store and look up emails stripped and lowercased
+  normalizes :email, with: ->(email) { email.strip.downcase }
 
   # Validates username input
   validates :username, presence: true, 

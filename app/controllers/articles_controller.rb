@@ -26,7 +26,7 @@ class ArticlesController < ApplicationController
       flash[:success] = "Article was successfully created!"
       redirect_to article_path(@article)
     else # default case for when article experiences error during save
-      render 'new', status: :unprocessable_entity
+      render 'new', status: :unprocessable_content
     end
 
   end
@@ -42,7 +42,7 @@ class ArticlesController < ApplicationController
       flash[:success] = "Article was updated successfully"
       redirect_to article_path(@article) # show updated article
     else # default case to return to edit page 
-      render 'edit', status: :unprocessable_entity
+      render 'edit', status: :unprocessable_content
     end
   end
 

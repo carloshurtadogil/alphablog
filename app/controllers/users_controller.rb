@@ -25,7 +25,7 @@ class UsersController < ApplicationController
       redirect_to articles_path
     else
       # reload the page (will show the error messages)
-      render 'new', status: :unprocessable_entity
+      render 'new', status: :unprocessable_content
     end
   end
 
@@ -39,7 +39,7 @@ class UsersController < ApplicationController
       redirect_to articles_path
     else
       #reloard the page
-      render 'edit', status: :unprocessable_entity
+      render 'edit', status: :unprocessable_content
     end
   end
 

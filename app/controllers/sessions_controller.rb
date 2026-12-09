@@ -7,7 +7,7 @@ class SessionsController < ApplicationController
 
   # function to be carried out when logging in
   def create
-    user = User.find_by(email: params[:session][:email].to_s.downcase) # find the user instance with their email as a parameter
+    user = User.find_by(email: params[:session][:email].to_s) # find the user instance with their email as a parameter
 
     # if user exists and their password is correct
     if user && user.authenticate(params[:session][:password])
@@ -18,7 +18,7 @@ class SessionsController < ApplicationController
       redirect_to user_path(user)
     else
       flash.now[:danger] = 'Invalid Credentials'
-      render 'new', status: :unprocessable_entity
+      render 'new', status: :unprocessable_content
     end
   end
 

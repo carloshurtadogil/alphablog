@@ -153,7 +153,7 @@ class AuthorizationTest < ActionDispatch::IntegrationTest
 
   test 'failed login re-renders the form with 422' do
     log_in_as(@alice, password: 'wrong')
-    assert_response :unprocessable_entity
+    assert_response :unprocessable_content
     assert_nil session[:user_id]
   end
 end
