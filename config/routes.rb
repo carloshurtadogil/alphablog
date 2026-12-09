@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 
+  # Health check: returns 200 if the app boots with no exceptions
+  get "up" => "rails/health#show", as: :rails_health_check
+
   # user signup route
   get 'signup', to: 'users#new'
 

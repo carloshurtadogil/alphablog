@@ -3,13 +3,13 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby file: '.ruby-version'
 
-gem 'rails', '~> 7.2.3'
+gem 'rails', '~> 8.0.4'
 # Use Puma as the app server
 gem 'puma', '~> 6.4'
 # Use sqlite3 as the database for Active Record (all environments; this app is local-only)
 gem 'sqlite3', '>= 2.1'
-# Asset pipeline (replaced by Propshaft at Rails 8)
-gem 'sprockets-rails'
+# The modern asset pipeline for Rails
+gem 'propshaft'
 # JavaScript via import maps (no node), Hotwire Turbo for navigation and forms
 gem 'importmap-rails'
 gem 'turbo-rails'
