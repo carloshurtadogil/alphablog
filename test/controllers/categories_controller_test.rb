@@ -1,11 +1,12 @@
-require 'test_helper'
+require "test_helper"
 
 class CategoriesControllerTest < ActionDispatch::IntegrationTest
   def setup
     @category = Category.create(name: "sports")
+    log_in_as(create_user(username: "admin_user", admin: true))
   end
 
-  test "should get categories index" do 
+  test "should get categories index" do
     get categories_path
     assert_response :success # test was able to get index
   end

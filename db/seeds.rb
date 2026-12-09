@@ -1,7 +1,9 @@
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the rails db:seed command (or created alongside the database with db:setup).
-#
-# Examples:
-#
-#   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
-#   Character.create(name: 'Luke', movie: movies.first)
+# Creates a local admin account for development (idempotent).
+# Override the defaults with ADMIN_EMAIL / ADMIN_PASSWORD.
+return if Rails.env.production?
+
+User.find_or_create_by!(email: ENV.fetch("ADMIN_EMAIL", "admin@example.com")) do |user|
+  user.username = "admin"
+  user.password = ENV.fetch("ADMIN_PASSWORD", "password123")
+  user.admin = true
+end

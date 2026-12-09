@@ -1,16 +1,10 @@
-<%# To display any messages to the user %>
-<%#%>
-
-<div class='row'>
-  <div class='col-xs-10 col-xs-offset-1'>
-    <% flash.each do |name, msg| %>
-      <div class='alert alert-<%="#{name}"%>'>
-        <a href='#' class='close' data-dismiss='alert'>
-          &#215;
-        </a>
-
-        <%= content_tag :div, msg, :id => "flash_#{name}" if msg.is_a?(String) %>
-      </div>
-    <% end %>
-  </div>
+<%# Flash messages. Keys used by controllers: success, danger %>
+<div class='container'>
+  <% flash.each do |name, msg| %>
+    <% next unless msg.is_a?(String) %>
+    <div class='alert alert-<%= name %> alert-dismissible fade show' role='alert'>
+      <%= content_tag :div, msg, id: "flash_#{name}" %>
+      <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+    </div>
+  <% end %>
 </div>

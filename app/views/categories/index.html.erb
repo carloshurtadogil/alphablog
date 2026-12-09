@@ -1,17 +1,23 @@
-<h1 align='center'>Categories</h1>
+<h1 class='text-center'>Categories</h1>
 
-<div align='center'>
-  <%= will_paginate %>
-    <% @categories.each do |category| %>
-      <ul class='listing'>
-        <div class='row'>
-          <div class='well col-md-4 col-md-offset-4'>
-            <li class='article-title'>
-              <%= link_to "#{category.name}", category_path(category) %>
-            </li>
+<div class='d-flex justify-content-center'>
+  <%= will_paginate @categories %>
+</div>
+
+<div class='row justify-content-center'>
+  <div class='col-md-4'>
+    <ul class='listing text-center'>
+      <% @categories.each do |category| %>
+        <li class='card bg-light mb-3'>
+          <div class='card-body article-title'>
+            <%= link_to category.name, category_path(category) %>
           </div>
-        </div>
-      </ul>
-    <% end %>
-  <%= will_paginate %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+
+<div class='d-flex justify-content-center'>
+  <%= will_paginate @categories %>
 </div>

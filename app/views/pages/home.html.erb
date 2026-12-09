@@ -1,5 +1,7 @@
-<div class='jumbotron jumbotron-home center'>
+<div class='hero hero-home p-5 mb-4 rounded-3 text-center d-flex flex-column justify-content-center'
+     style="background-image: url('<%= asset_path('fog.jpg') %>');">
   <h1>Welcome to Alpha Blog!</h1>
-  <%= link_to 'Signup Now', signup_path, class: 'btn btn-primary btn-lg btn-xlarge' %>
+  <div>
+    <%= link_to 'Signup Now', signup_path, class: 'btn btn-primary btn-lg btn-xlarge' %>
+  </div>
 </div>
-<%# tags for ruby code %>
