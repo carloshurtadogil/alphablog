@@ -13,8 +13,8 @@ class CreateCategoriesTest < ActionDispatch::IntegrationTest
     assert_template 'categories/new' # ensure the user will be remain on the same page
 
     # search for particular error messages, which will be found with the following tags and classes
-    assert_select 'h2.panel-title'
-    assert_select 'div.panel-body'
+    assert_select 'h2.card-title'
+    assert_select 'div.card-body'
 
   end
 

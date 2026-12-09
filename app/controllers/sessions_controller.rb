@@ -17,7 +17,7 @@ class SessionsController < ApplicationController
       redirect_to user_path(user)
     else
       flash.now[:danger] = 'Invalid Credentials'
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
   end
 
@@ -25,6 +25,6 @@ class SessionsController < ApplicationController
   def destroy
     session[:user_id] = nil
     flash[:success] = 'You have successfully logged out'
-    redirect_to root_path
+    redirect_to root_path, status: :see_other
   end
 end

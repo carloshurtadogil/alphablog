@@ -26,7 +26,7 @@ class ArticlesController < ApplicationController
       flash[:success] = "Article was successfully created!"
       redirect_to article_path(@article)
     else # default case for when article experiences error during save
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
 
   end
@@ -42,7 +42,7 @@ class ArticlesController < ApplicationController
       flash[:success] = "Article was updated successfully"
       redirect_to article_path(@article) # show updated article
     else # default case to return to edit page 
-      render 'edit'
+      render 'edit', status: :unprocessable_entity
     end
   end
 
@@ -57,7 +57,7 @@ class ArticlesController < ApplicationController
     @article.destroy #Destroy
     #danger will give the alert a red background
     flash[:danger] = "Article was deleted successfully" # Notify
-    redirect_to articles_path #Redirect
+    redirect_to articles_path, status: :see_other
   end
 
   private

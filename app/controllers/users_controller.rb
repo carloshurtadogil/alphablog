@@ -24,7 +24,7 @@ class UsersController < ApplicationController
       redirect_to articles_path
     else
       # reload the page (will show the error messages)
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
   end
 
@@ -38,7 +38,7 @@ class UsersController < ApplicationController
       redirect_to articles_path
     else
       #reloard the page
-      render 'edit'
+      render 'edit', status: :unprocessable_entity
     end
   end
 
@@ -47,7 +47,7 @@ class UsersController < ApplicationController
     @user = User.find(params[:id])
     @user.destroy
     flash[:danger] = "User and all associated articles have been deleted"
-    redirect_to users_path
+    redirect_to users_path, status: :see_other
   end
 
 

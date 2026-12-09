@@ -1,4 +1,6 @@
 class CategoriesController < ApplicationController
+  before_action :set_category, only: [:show]
+
   # function that carries out operations for the index page
   def index
     @categories = Category.paginate(page: params[:page], per_page: 5)
@@ -17,7 +19,7 @@ class CategoriesController < ApplicationController
       flash[:success] = 'Category was created successfully'
       redirect_to categories_path
     else 
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
   end
 
@@ -26,7 +28,12 @@ class CategoriesController < ApplicationController
 
   end
 
-  private 
+  private
+
+  def set_category
+    @category = Category.find(params[:id])
+  end
+
   def category_params
     params.require(:category).permit(:name)
   end

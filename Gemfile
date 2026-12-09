@@ -10,14 +10,9 @@ gem 'concurrent-ruby', '< 1.3.5'
 gem 'puma', '~> 6.4'
 # Use sqlite3 as the database for Active Record (all environments; this app is local-only)
 gem 'sqlite3', '~> 1.4'
-# Use SCSS for stylesheets
-gem 'bootstrap-sass', '~> 3.4.1'
-gem 'jquery-rails'
-gem 'sass-rails', '>= 6'
-# Transpile app-like JavaScript. Read more: https://github.com/rails/webpacker
-gem 'webpacker', '~> 5.4'
-# Turbolinks makes navigating your web application faster. Read more: https://github.com/turbolinks/turbolinks
-gem 'turbolinks', '~> 5'
+# JavaScript via import maps (no node), Hotwire Turbo for navigation and forms
+gem 'importmap-rails'
+gem 'turbo-rails'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.7'
 
@@ -27,8 +22,7 @@ gem 'bootsnap', require: false
 # Use Active Model has_secure_password
 gem 'bcrypt', '~> 3.1.7'
 
-gem 'will_paginate', '~> 3.3'
-gem 'bootstrap-will_paginate', '1.0.0'
+gem 'will_paginate', '~> 4.0'
 gem 'rails-controller-testing'
 
 # Ruby 3.1 no longer ships these as default gems; the mail gem needs them
