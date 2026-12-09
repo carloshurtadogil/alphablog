@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby file: '.ruby-version'
 
-gem 'rails', '~> 8.0.4'
+gem 'rails', '~> 8.1.4'
 # Use Puma as the app server
 gem 'puma', '~> 6.4'
 # Use sqlite3 as the database for Active Record (all environments; this app is local-only)
@@ -37,8 +37,6 @@ group :development do
 end
 
 group :test do
-  # Rails 7.2's test runner is incompatible with Minitest 6; revisit at Rails 8.1
-  gem 'minitest', '< 6'
   # Adds support for Capybara system testing and selenium driver
   gem 'capybara', '>= 3.26'
   gem 'selenium-webdriver'
