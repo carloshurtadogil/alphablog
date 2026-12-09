@@ -1,13 +1,12 @@
 class UsersController < ApplicationController
-
-  before_action :set_user, only: [:show, :edit, :update, :destroy]
-  before_action :require_user, only: [:edit, :update, :destroy]
+  before_action :set_user, only: [ :show, :edit, :update, :destroy ]
+  before_action :require_user, only: [ :edit, :update, :destroy ]
 
   # Only the account owner (or an admin) can edit/update an account
-  before_action :require_same_user, only: [:edit, :update]
+  before_action :require_same_user, only: [ :edit, :update ]
 
   # Only admins can delete users
-  before_action :require_admin, only: [:destroy]
+  before_action :require_admin, only: [ :destroy ]
 
   # function for new users
   def new
@@ -25,7 +24,7 @@ class UsersController < ApplicationController
       redirect_to articles_path
     else
       # reload the page (will show the error messages)
-      render 'new', status: :unprocessable_content
+      render "new", status: :unprocessable_content
     end
   end
 
@@ -38,8 +37,8 @@ class UsersController < ApplicationController
       flash[:success] = "Your account was updated successfully"
       redirect_to articles_path
     else
-      #reloard the page
-      render 'edit', status: :unprocessable_content
+      # reloard the page
+      render "edit", status: :unprocessable_content
     end
   end
 
@@ -53,12 +52,12 @@ class UsersController < ApplicationController
 
   # function to show user profile
   def show
-    @user_articles = @user.articles.paginate(:page => params[:page], :per_page => 5)
+    @user_articles = @user.articles.paginate(page: params[:page], per_page: 5)
   end
 
   # function to display all users
   def index
-    @users = User.paginate(:page => params[:page], :per_page => 5)
+    @users = User.paginate(page: params[:page], per_page: 5)
   end
 
   private

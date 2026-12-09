@@ -1,24 +1,33 @@
-# README
+# AlphaBlog
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A small Rails blog used as a personal testing playground: users sign up, write articles,
+and admins manage categories and users.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- Ruby 4.0 (see `.ruby-version`), Rails 8.1
+- SQLite in every environment (local-only app)
+- Hotwire Turbo + import maps (no Node.js), Propshaft asset pipeline
+- Bootstrap 5.3 (CSS vendored in `vendor/assets/stylesheets`, JS pinned in `config/importmap.rb`)
 
-* System dependencies
+## Setup
 
-* Configuration
+```sh
+brew install mise                  # once; then add `eval "$(mise activate zsh)"` to ~/.zshrc
+mise settings add idiomatic_version_file_enable_tools ruby   # let mise read .ruby-version
+mise install                       # installs the Ruby in .ruby-version
+bin/setup                          # bundle install, prepare DB, start server
+bin/rails db:seed                  # creates admin@example.com / password123 (admin)
+```
 
-* Database creation
+Then open http://localhost:3000. Run the server again later with `bin/dev`.
 
-* Database initialization
+## Tests and checks
 
-* How to run the test suite
+```sh
+bin/rails test     # test suite
+bin/ci             # everything CI runs: rubocop, bundler-audit, importmap audit, brakeman, tests
+```
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+GitHub Actions runs the same checks on every push to `master` and every pull request
+(`.github/workflows/ci.yml`).

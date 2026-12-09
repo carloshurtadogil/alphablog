@@ -5,29 +5,29 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # user signup route
-  get 'signup', to: 'users#new'
+  get "signup", to: "users#new"
 
   # user resources for CRUD paths
-  resources :users, except: [:new]
+  resources :users, except: [ :new ]
 
   # home route
-  root 'pages#home'
-  
+  root "pages#home"
+
   # about route
-  get 'about', to: 'pages#about'
+  get "about", to: "pages#about"
 
   # routes for login form
 
-  get 'login', to: 'sessions#new'
+  get "login", to: "sessions#new"
 
-  post 'login', to: 'sessions#create'
+  post "login", to: "sessions#create"
 
-  delete 'logout', to: 'sessions#destroy'
+  delete "logout", to: "sessions#destroy"
 
   # article resources creates CRUD paths
   resources :articles
 
   # category resources creates CRUD paths
   # Exception allows us to not create a destroy function
-  resources :categories, except: [:destroy]
+  resources :categories, except: [ :destroy ]
 end

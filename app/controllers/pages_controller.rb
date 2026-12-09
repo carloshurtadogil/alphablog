@@ -1,6 +1,5 @@
 # WelcomeController needs a WelcomeView
 class PagesController < ApplicationController
-  
   # home action
   def home
     redirect_to articles_path if logged_in?
@@ -8,6 +7,5 @@ class PagesController < ApplicationController
 
   # about action
   def about
-
   end
 end

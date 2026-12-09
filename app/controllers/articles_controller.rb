@@ -1,15 +1,15 @@
 class ArticlesController < ApplicationController
   # Initialize the article variable with a given parameter for specified methods only
-  before_action :set_article, only: [:edit, :update, :show, :destroy]
+  before_action :set_article, only: [ :edit, :update, :show, :destroy ]
 
   # Require a user to be logged in for all pages except pages that are index or for show
-  before_action :require_user, except: [:index, :show]
+  before_action :require_user, except: [ :index, :show ]
 
   # Only the article owner can use the edit, update, and destroy functions for the specific article
-  before_action :require_same_user, only: [:edit, :update, :destroy]
-  
+  before_action :require_same_user, only: [ :edit, :update, :destroy ]
+
   def index
-    @articles = Article.paginate(:page => params[:page], :per_page => 5)
+    @articles = Article.paginate(page: params[:page], per_page: 5)
   end
 
   # Creates a new article instance
@@ -26,14 +26,12 @@ class ArticlesController < ApplicationController
       flash[:success] = "Article was successfully created!"
       redirect_to article_path(@article)
     else # default case for when article experiences error during save
-      render 'new', status: :unprocessable_content
+      render "new", status: :unprocessable_content
     end
-
   end
 
   # Allows for the revision of an article
   def edit
-    
   end
 
   # Updates the article if any new changes are made
@@ -41,21 +39,19 @@ class ArticlesController < ApplicationController
     if @article.update(article_params)
       flash[:success] = "Article was updated successfully"
       redirect_to article_path(@article) # show updated article
-    else # default case to return to edit page 
-      render 'edit', status: :unprocessable_content
+    else # default case to return to edit page
+      render "edit", status: :unprocessable_content
     end
   end
 
   # Display the information found in the article
   def show
-    
   end
 
   # Function to delete articles from the database
   def destroy
-    
-    @article.destroy #Destroy
-    #danger will give the alert a red background
+    @article.destroy # Destroy
+    # danger will give the alert a red background
     flash[:danger] = "Article was deleted successfully" # Notify
     redirect_to articles_path, status: :see_other
   end

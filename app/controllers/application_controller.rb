@@ -18,7 +18,7 @@ class ApplicationController < ActionController::Base
   def require_user
     return if logged_in?
 
-    flash[:danger] = 'You must be logged in to perform that action'
+    flash[:danger] = "You must be logged in to perform that action"
     redirect_to root_path
   end
 
@@ -26,7 +26,7 @@ class ApplicationController < ActionController::Base
   def require_admin
     return if logged_in? && current_user.admin?
 
-    flash[:danger] = 'Only admins can perform that action'
+    flash[:danger] = "Only admins can perform that action"
     redirect_to root_path
   end
 end
