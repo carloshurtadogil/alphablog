@@ -3,6 +3,7 @@ require 'test_helper'
 class CategoriesControllerTest < ActionDispatch::IntegrationTest
   def setup
     @category = Category.create(name: "sports")
+    log_in_as(create_user(username: "admin_user", admin: true))
   end
 
   test "should get categories index" do 

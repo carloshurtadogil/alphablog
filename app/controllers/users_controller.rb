@@ -1,12 +1,12 @@
 class UsersController < ApplicationController
 
-  # require a user for certain functions
-  before_action :set_user, only: [:edit, :update, :show]
+  before_action :set_user, only: [:show, :edit, :update, :destroy]
+  before_action :require_user, only: [:edit, :update, :destroy]
 
-  # Ensure a user is the owner of the account to make edits, updates, and destructions
-  before_action :require_same_user, only: [:edit, :update, :destroy]
+  # Only the account owner (or an admin) can edit/update an account
+  before_action :require_same_user, only: [:edit, :update]
 
-  # Give admins the ability to destroy articles
+  # Only admins can delete users
   before_action :require_admin, only: [:destroy]
 
   # function for new users
@@ -19,6 +19,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
 
     if @user.save
+      reset_session # prevent session fixation
       session[:user_id] = @user.id
       flash[:success] = "Welcome to AlphaBlog, #{@user.username}"
       redirect_to articles_path
@@ -44,7 +45,6 @@ class UsersController < ApplicationController
 
   # function for certain users to destroy certain profiles, depending on rights
   def destroy
-    @user = User.find(params[:id])
     @user.destroy
     flash[:danger] = "User and all associated articles have been deleted"
     redirect_to users_path, status: :see_other
@@ -70,19 +70,11 @@ class UsersController < ApplicationController
     @user = User.find(params[:id])
   end
 
-  # Ensures the user has proper access to their own content
+  # Ensures the user has proper access to their own account
   def require_same_user
-    if !logged_in? and current_user != @user
-      flash[:danger] = "You can only edit your own account"
-      redirect_to root_path
-    end
-  end
+    return if current_user == @user || current_user.admin?
 
-  # Allows admin rights
-  def require_admin
-    if logged_in? and !current_user.admin?
-      flash[:danger] = "Only admins can perform this action"
-      redirect_to root_path
-    end
+    flash[:danger] = "You can only edit your own account"
+    redirect_to root_path
   end
 end

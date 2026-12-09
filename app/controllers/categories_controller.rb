@@ -1,5 +1,7 @@
 class CategoriesController < ApplicationController
   before_action :set_category, only: [:show]
+  # Only admins can create categories
+  before_action :require_admin, except: [:index, :show]
 
   # function that carries out operations for the index page
   def index

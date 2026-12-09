@@ -1,7 +1,12 @@
 require 'test_helper'
 
 class CreateCategoriesTest < ActionDispatch::IntegrationTest
-  test 'invalid category submission results in failure' do 
+  def setup
+    @admin = create_user(username: 'admin_user', admin: true)
+    log_in_as(@admin)
+  end
+
+  test 'invalid category submission results in failure' do
     get new_category_path #access the category path for new categories
     assert_template 'categories/new'# ensure the user will land on the 'New Category'
 
